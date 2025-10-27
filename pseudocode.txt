@@ -1,0 +1,57 @@
+Rock Paper Scissors
+**********************
+
+getComputerChoice function
+---------------------------
+
+Goal: randomly returns “rock”, “paper” or “scissors”.
+
+1. Set N to be random number between 0 and 1
+2. IF N<0.33 then return "Rock"
+    ELSEe if N>0.66 then return "Paper"
+    ELSE return "Scissors"
+
+
+
+getHumanChoice function
+-----------------------
+
+Goal: takes the user choice and returns it.
+
+1. SET R to be the response of a prompt with text "What is your choice?"
+2. SET R to lowercase
+3. CHECK IF R is "rock" or "paper" or "scissors"
+    IF NOT , write to console "Please select between 'Rock', 'Paper' or 'Scissors' (case insensitive)"
+    IF YES, return the value of R
+
+
+
+playRound function
+-------------------
+Goal: Your game will be played round by round. 
+You will write a function that takes the human and computer player choices as arguments, 
+plays a single round, increments the round winner’s score and logs a winner announcement.
+
+1. DEFINE playRound function, taking computerChoice and humanChoice as parameters:
+    a) lowercase the two choices to avoid case issues
+    b) COMPARE computerChoice and humanChoice
+        IF equal, then log "Tie" and return;
+        IF [(computerChoice is rock) AND (humanChoice is scissors)] OR [(computerChoice is paper) AND (humanChoice is rock)] 
+           OR [(computerChoice is scissors) AND (humanChoice is (humanChoice is scissors)] then 
+            log "You lost! (computerChoice) beats (humanChoice) "
+            increment computerScore by one
+            return
+        ELSE 
+            log "Great! your (humanChoice) smashed the computer's (computerChoice)"
+            increment humanScore by one
+            return
+
+
+
+Game logic
+------------
+
+1. DEFINE computerScore and humanScore and SET to 0
+3. SET computerChoice to be the return value of getComputerChoice 
+4. SET humanChoice    to be the return value of getHumanChoice 
+5. CALL playRound with computerChoice and humanChoice as arguments
