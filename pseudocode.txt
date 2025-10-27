@@ -47,11 +47,24 @@ plays a single round, increments the round winner’s score and logs a winner an
             return
 
 
+playGame function
+-----------------
+Goal: calls playRound to play 5 rounds, keeps track of the scores and declares a winner at the end.
+    
+1. DEFINE playGame function
+2. ITERATE 5 times:
+    a) SET computerChoice to be the return value of getComputerChoice 
+    b) SET humanChoice to be the return value of getHumanChoice 
+    c) call playRound with computerChoice and humanChoice as arguments
+3. IF (computerScore equals humanScore) THEN log "It's a tie of (humanscore) points each".  
+    ELSE IF (computerScore > humanScore) THEN log "Computer won with (computerScore) points over your (humanScore) points"
+    ELSE log "Congrats! you won with (humanScore) points over the computer's (computerScore) points"
+4. return
+
 
 Game logic
 ------------
+Goal: Play the game
 
 1. DEFINE computerScore and humanScore and SET to 0
-3. SET computerChoice to be the return value of getComputerChoice 
-4. SET humanChoice    to be the return value of getHumanChoice 
-5. CALL playRound with computerChoice and humanChoice as arguments
+2. CALL playGame
