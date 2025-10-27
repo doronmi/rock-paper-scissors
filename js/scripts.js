@@ -68,18 +68,15 @@ function playGame () {
         console.log("Human Score: "+humanScore);
     };
     console.log("\nGame Over!");
-    if (computerScore===humanScore) {
-        console.log(`It's a tie of ${humanScore} points each`);
-    } else {
+
+    (computerScore===humanScore) ?
+        console.log(`It's a tie of ${humanScore} points each`) 
+        :
         (computerScore>humanScore) ? 
-        (
-            console.log(`Computer won with ${computerScore} points over your ${humanScore} points`)
-         ) :
-        (
-            console.log(`Congrats! you won with ${humanScore} points the computer's ${computerScore} points`)
-        );
-         
-    };
-    return; 
+        console.log(`Computer won with ${computerScore} points over your ${humanScore} points`)
+        :
+        console.log(`Congrats! you won with ${humanScore} points the computer's ${computerScore} points`)
+        ;   
+ 
 }
 
