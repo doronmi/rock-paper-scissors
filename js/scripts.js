@@ -1,17 +1,15 @@
 
 // Console-based game
 
-// Initialization 
+// Run the game 
 let humanScore = 0;
 let computerScore = 0;
-// Play the game
 playGame();
 
 
 
 function getComputerChoice () {
     let randomNumber=Math.random();
-    //console.log("randomNumber="+randomNumber);
     if (randomNumber<0.33) {
         return "Rock";
     } else 
@@ -25,7 +23,7 @@ function getComputerChoice () {
 
 function getHumanChoice () {
     let resp = "invalid input";
-    while (resp === "invalid input") {          //make usre we get one of the 3 valid responses
+    while (resp === "invalid input") {          //make sure we get one of the 3 valid responses
         let resp = prompt("What is your choice?");
         if (resp === null) {resp="invalid input"};        
         resp = resp.toLowerCase();              //eliminate case issues
@@ -33,7 +31,6 @@ function getHumanChoice () {
             return resp;
         } else {
             console.log(`"${resp}" is an invalid input. Please select between 'Rock', 'Paper' or 'Scissors' (case insensitive).`);
-            //return "Invalid input";
         };
     };
 }
