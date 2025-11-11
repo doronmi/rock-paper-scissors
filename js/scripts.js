@@ -1,12 +1,83 @@
+//Initialization
+let playerSelectionButtons=document.querySelector("#playerSelectionButtons");
+playerSelectionButtons.addEventListener("click", playerSelected);
+let computerSelectionSpan=document.querySelector("#computerSelectionSpan");
+let playerPointsSpan = document.querySelector("#playerPointsSpan");
+let computerPointsSpan = document.querySelector("#computerPointsSpan");
+let gameResultsP=document.querySelector("#gameResultsP");
+let gameOverDiv = document.querySelector("#gameOverDiv");
+gameOverDiv.hidden = true;
+let gameOverP=document.querySelector("#gameOverP");
+let newGameButton=document.querySelector("#newGameButton");
+newGameButton.addEventListener("click",newGame);
 
-// Console-based game
-
-// Run the game 
-let humanScore = 0;
+let playerScore = 0;
 let computerScore = 0;
-playGame();
+
+updateScores(playerScore,computerScore);
 
 
+function playerSelected(e) {
+   let playerChoice = e.target.innerText;
+   console.log(`player choice is ${playerChoice}`);
+   playRound(playerChoice);    
+}
+
+function playRound(playerChoice) {
+   let computerChoice=getComputerChoice();
+   console.log(`computerChoice is ${computerChoice}`);    
+   let res = "";
+
+    if (computerChoice===playerChoice) {
+        res="Tie";
+    } else if (
+                (computerChoice==="Rock" && playerChoice==="Scissors")
+                ||
+                (computerChoice==="Paper" && playerChoice==="Rock")
+                ||
+                (computerChoice==="Scissors" && playerChoice==="Paper")
+            ) {
+                res="ComputerWins";
+                ++computerScore;
+            } else {
+                res="PlayerWins";
+                ++playerScore;
+            };
+    
+    updateScores(playerScore,computerScore);
+    updateTexts(playerChoice,computerChoice,res);
+    
+    if (playerScore===5 || computerScore===5) gameOver();
+} 
+
+function updateScores(playerScore,computerScore) {    
+    playerPointsSpan.innerText=playerScore;
+    computerPointsSpan.innerText=computerScore;
+}
+
+function updateTexts(playerChoice,computerChoice,gameResults) {
+    
+    computerSelectionSpan.innerText=computerChoice;
+
+    let resultText=""
+    switch (gameResults) {
+        case "Tie":
+            resultText="It's a tie! No one gets a point"
+            break;
+        case "ComputerWins":
+            resultText=`You lost! ${computerChoice} beats ${playerChoice}`
+            break;
+        case "PlayerWins":
+            resultText=`Great! your ${playerChoice} beat the computer's ${computerChoice}`
+            break;
+        case "NewGame":
+            resultText="";
+            break;
+        default:
+            resultText=`Unknown results`;    
+    };
+    gameResultsP.innerText=resultText;
+}
 
 function getComputerChoice () {
     let randomNumber=Math.random();
@@ -21,62 +92,29 @@ function getComputerChoice () {
         }
 }
 
-function getHumanChoice () {
-    let resp = "invalid input";
-    while (resp === "invalid input") {          //make sure we get one of the 3 valid responses
-        let resp = prompt("What is your choice?");
-        if (resp === null) {resp="invalid input"};        
-        resp = resp.toLowerCase();              //eliminate case issues
-        if (resp==="rock" || resp==="paper" || resp==="scissors") {
-            return resp;
-        } else {
-            console.log(`"${resp}" is an invalid input. Please select between 'Rock', 'Paper' or 'Scissors' (case insensitive).`);
-        };
-    };
+
+function gameOver() {
+    let winner = (playerScore>computerScore) ? "Player" : "Computer";
+    gameOverP.innerText=`Game is over, ${winner} won!`;
+
+    disableButtons(true);
+    gameOverDiv.hidden=false;
+
 }
 
-function playRound(computerChoice, humanChoice) {
-    computerChoice = computerChoice.toLowerCase();
-    humanChoice = humanChoice.toLowerCase();
+function newGame() {
+    gameOverDiv.hidden=true;
+    playerScore = 0;
+    computerScore = 0;
+    updateScores(playerScore,computerScore);
+    updateTexts("","","NewGame");
+    disableButtons(false);
+}
 
-    if (computerChoice===humanChoice) {
-        console.log("It's a tie! No one gets a point");
-    } else if (
-                (computerChoice==="rock" && humanChoice==="scissors")
-                ||
-                (computerChoice==="paper" && humanChoice==="rock")
-                ||
-                (computerChoice==="scissors" && humanChoice==="paper")
-            ) {
-                console.log(`You lost! ${computerChoice} beats ${humanChoice}`);
-                ++computerScore;
-            } else {
-                console.log(`Great! your ${humanChoice} beat the computer's ${computerChoice}`);
-                ++humanScore;
-            }
-} 
-
-function playGame () {
-    for(let i=1; i<=5; i++) {
-        console.log(`\nStarting round ${i}`);
-        let humanChoice=getHumanChoice();
-        console.log("Human chose: "+humanChoice);
-        let computerChoice=getComputerChoice();
-        console.log("Computer chose: "+computerChoice);
-        playRound(computerChoice,humanChoice);
-        console.log("Computer Score: "+computerScore);
-        console.log("Human Score: "+humanScore);
-    };
-    console.log("\nGame Over!");
-
-    (computerScore===humanScore) ?
-        console.log(`It's a tie of ${humanScore} points each`) 
-        :
-        (computerScore>humanScore) ? 
-        console.log(`Computer won with ${computerScore} points over your ${humanScore} points`)
-        :
-        console.log(`Congrats! you won with ${humanScore} points the computer's ${computerScore} points`)
-        ;   
- 
+function disableButtons(bool) {
+    let buttons=playerSelectionButtons.querySelectorAll("button");
+    buttons.forEach(button => {
+        (bool===true) ? (button.disabled=true) : (button.disabled=false);
+    });
 }
 
